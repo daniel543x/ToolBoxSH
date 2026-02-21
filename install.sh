@@ -121,12 +121,22 @@ install_system_pack ()
         || warrning "Can't install bTop."
 }
 
+install_vim_plug_manager()
+{
+    info "Installing \"vim-plug\""
+    mkdir -p "$HOME/.vim/autoload/"gi
+    curl -fLo "$HOME/.vim/autoload/plug.vim" "https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim" \
+    && success "Instaled \"vim-plug\"." \
+    || warrning "Can't install \"vim-plug\"."
+}
+
 main()
 {
     welcome
     install_system_pack
     install_nerd_fonts
     download_config_files
+    install_vim_plug_manager
     echo "That all. Have a nice one!"
 }
 
