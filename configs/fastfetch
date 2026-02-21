@@ -1,0 +1,122 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "auto",
+        "padding": {
+            "top": 2,
+            "left": 4
+        }
+    },
+    "modules": [
+        // --- Custom Section: OS ---
+        {
+            "type": "custom",
+            "format": "\u001b[1m\u001b[38;2;100;149;237m OS\u001b[0m"
+        },
+        {
+            "type": "OS",
+            "key": "├─ 󰍹 ",
+            "keyColor": "light_blue"
+        },
+        {
+            "type": "Host",
+            "key": "├─ 󰒋 ",
+            "keyColor": "light_blue"
+        },
+        {
+            "type": "Kernel",
+            "key": "├─  ",
+            "keyColor": "light_blue"
+        },
+        {
+            "type": "Uptime",
+            "key": "├─  ",
+            "keyColor": "light_blue"
+        },
+        {
+            "type": "Packages",
+            "key": "├─  ",
+            "keyColor": "light_blue"
+        },
+        {
+            "type": "Shell",
+            "key": "└─  ",
+            "keyColor": "light_blue"
+        },
+        // --- Custom Section: Hardware ---
+        {
+            "type": "custom",
+            "format": "\u001b[1m\u001b[38;2;80;250;123m Hardware\u001b[0m"
+        },
+        {
+            "type": "CPU",
+            "key": "├─  ",
+            "keyColor": "light_green"
+        },
+        {
+            "type": "GPU",
+            "key": "├─ 󰍹 ",
+            "keyColor": "light_green"
+        },
+        {
+            "type": "Battery",
+            "key": "├─ 󰁹 ",
+            "keyColor": "light_green"
+        },
+        {
+            "type": "Disk",
+            "key": "├─ 󰋊 ",
+            "keyColor": "light_green"
+        },
+        {
+            "type": "Memory",
+            "key": "└─ 󰍛 ",
+            "keyColor": "light_green"
+        },
+        // --- Custom Section: DE/WM ---
+        {
+            "type": "custom",
+            "format": "\u001b[1m\u001b[38;2;255;184;108m󰖲 DE/WM\u001b[0m"
+        },
+        {
+            "type": "DE",
+            "key": "├─ 󰖲 ",
+            "keyColor": "yellow"
+        },
+        {
+            "type": "WM",
+            "key": "├─  ",
+            "keyColor": "yellow"
+        },
+        {
+            "type": "Theme",
+            "key": "├─ 󰉼 ",
+            "keyColor": "yellow"
+        },
+        {
+            "type": "Icons",
+            "key": "├─ 󰀭 ",
+            "keyColor": "yellow"
+        },
+        {
+            "type": "Font",
+            "key": "├─  ",
+            "keyColor": "yellow"
+        },
+        {
+            "type": "Cursor",
+            "key": "├─ 󰍲 ",
+            "keyColor": "yellow"
+        },
+        {
+            "type": "Terminal",
+            "key": "├─  ",
+            "keyColor": "yellow"
+        },
+        {
+            "type": "TerminalFont",
+            "key": "└─  ",
+            "keyColor": "yellow"
+        }
+    ]
+}

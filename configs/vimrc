@@ -1,0 +1,173 @@
+" <----- Vim Plugins ----->
+
+" Specify a directory for plugins
+" - For Neovim: ~/.local/share/nvim/plugged
+" - For Vim (Linux/macOS): ~/.vim/plugged
+call plug#begin('~/.vim/plugged')
+
+" Declare the plugins you want to install
+Plug 'luochen1990/rainbow'
+
+" <----- Productivity & UI Enhancements ----->
+
+" Devicons for file type icons (requires a patched font)
+Plug 'ryanoasis/vim-devicons'
+
+" Minimal, clean status line
+Plug 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline-themes'
+
+" Start screen with recent files and sessions
+Plug 'mhinz/vim-startify'
+
+" Distraction-free writing mode
+Plug 'junegunn/goyo.vim'
+
+" <----- Code Editing & Navigation ----->
+
+" Auto-close brackets, quotes, etc.
+Plug 'jiangmiao/auto-pairs'
+
+" Surround text objects with quotes, tags, etc.
+Plug 'tpope/vim-surround'
+
+" Comment/uncomment code intelligently
+Plug 'tpope/vim-commentary'
+
+" Multiple cursors for simultaneous editing
+Plug 'mg979/vim-visual-multi', {'branch': 'master'}
+
+" Better whitespace visualization
+Plug 'ntpeters/vim-better-whitespace'
+
+" Git integration - see changes, blame, commit, etc.
+Plug 'tpope/vim-fugitive'
+Plug 'airblade/vim-gitgutter'
+
+" <----- Language Support & Linting ----->
+
+" Linting and fixing code on the fly
+Plug 'dense-analysis/ale'
+
+" Syntax checking and highlighting for many languages
+Plug 'sheerun/vim-polyglot'
+
+" <----- File Management & Navigation ----->
+
+" Tree explorer
+Plug 'preservim/nerdtree'
+
+" File search with regex support
+Plug 'wincent/ferret'
+
+" Session management
+Plug 'tpope/vim-obsession'
+
+" <----- Themes ----->
+
+" Popular dark theme
+Plug 'morhetz/gruvbox'
+
+" Light theme
+Plug 'arcticicestudio/nord-vim'
+
+" Initialize plugin system
+call plug#end()
+
+
+" <----- Vim Config ----->
+
+if has('filetype')
+  filetype indent plugin on
+endif
+
+if has('syntax')
+    syntax on               " Enable colored.
+endif
+
+" Edition settings
+set showcmd             " Show (partial) command in status line.
+set title               " Enable title bar.
+set showmatch           " Show matching brackets.
+set number              " Enable number line
+set relativenumber      " Enable relative numbers
+set scrolloff=5         " Lines to keep above and below the cursor.
+set laststatus=2        " Always display the status bar.
+set linebreak           " Avoid wrapping a line in the middle of a word.
+set wildmenu            " Display command line's tab complete options as a menu.
+set visualbell          " Flash the screen instead of beeping on errors.
+set nocompatible        " Disable compatibility with vi.
+set background=dark     " Set dark theme.
+set autoindent          " Auto indent
+set nowrap              " Disable line wrapping
+
+" Searching settings
+set ignorecase          " Do case insensitive matching
+set smartcase           " Do smart case matching
+set incsearch           " Incremental search
+set hlsearch            " Enable highlight search
+
+" Mouse settings
+set mouse=a             " Enable mouse usage (all modes)
+
+" Cash file settings
+set noswapfile
+
+" Line number settings
+set numberwidth=4       " Add more space between line numbers and content
+
+
+" <----- Plugin & Visual Enhancements ----->
+
+" Rainbow brackets configuration
+let g:rainbow_active = 1
+let g:rainbow_conf = {
+\	'guifgs': ['royalblue3', 'darkorange3', 'seagreen3', 'firebrick'],
+\	'ctermfgs': ['lightblue', 'lightyellow', 'lightcyan', 'lightmagenta'],
+\	'operators': '_,_',
+\	'parentheses': ['start=/(/ end=/)/ fold', 'start=/\[/ end=/\]/ fold', 'start=/{/ end=/}/ fold'],
+\	'separately': {
+\		'*': {},
+\		'tex': {
+\			'parentheses': ['start=/(/ end=/)/', 'start=/\[/ end=/\]/'],
+\		},
+\		'lisp': {
+\			'guifgs': ['royalblue3', 'darkorange3', 'seagreen3', 'firebrick', 'darkorchid3'],
+\			'ctermfgs': ['lightblue', 'lightyellow', 'lightcyan', 'lightmagenta', 'lightred'],
+\		},
+\		'vim': {
+\			'parentheses': ['start=/(/ end=/)/', 'start=/\[/ end=/\]/', 'start=/{/ end=/}/ fold', 'start=/(/ end=/)/ containedin=vimFuncBody', 'start=/\[/ end=/\]/ containedin=vimFuncBody', 'start=/{/ end=/}/ fold containedin=vimFuncBody'],
+\		},
+\		'html': {
+\			'parentheses': ['start=/\v\<((area|base|br|col|embed|hr|img|input|keygen|link|meta|param|source|track|wbr)\@!\_[^>]*)\>/ end=/\v\<\/((area|base|br|col|embed|hr|img|input|keygen|link|meta|param|source|track|wbr)\@!\_[^>]*)\>/ fold'],
+\		},
+\		'css': 0,
+\	}
+\}
+
+" Custom status line with file information
+set statusline=%f       " Path to the file in the buffer
+set statusline+=%m      " Modified flag
+set statusline+=%r      " Read-only flag
+set statusline+=%h      " Help flag
+set statusline+=%w      " Preview flag
+set statusline+=%=      " Left/right separator
+set statusline+=%y      " File type
+set statusline+=\ %l/%L " Line number/total lines
+set statusline+=\ %c    " Column number
+set statusline+=\ %P    " Percentage through file
+
+" Color scheme adjustments
+if has('gui_running') || &t_Co > 2
+  " Tone down line numbers
+  highlight LineNr ctermfg=242 guifg=#666666
+
+  " Make the current line number stand out a bit more
+  highlight CursorLineNr ctermfg=245 guifg=#8a8a8a cterm=bold gui=bold
+
+  " Adjust search highlighting to be less intrusive
+  highlight Search ctermfg=0 ctermbg=11 guifg=Black guibg=Yellow
+
+  " Make matching brackets more visible
+  highlight MatchParen ctermfg=0 ctermbg=14 guifg=Black guibg=Cyan
+endif
